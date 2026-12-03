@@ -26,10 +26,33 @@
       <p class="contact-intro">Whether you have a question, an idea to share, or just want to say hello, please feel free to reach out. I'd love to hear from you!</p>
       <dl class="contact-list">
         <div><dt>Email</dt><dd><span class="contact-value">wending.gao25 [at] student.xjtlu.edu.cn</span></dd></div>
-        <div><dt>WeChat</dt><dd><span class="contact-value">wending_gao1</span></dd></div>
+        <div><dt>WeChat</dt><dd><a class="contact-value" id="wechat-link" href="assets/wechat-qr.png">wending_gao1</a></dd></div>
+        <div><dt>X</dt><dd><a class="contact-value" href="https://x.com/iamwendinggao" target="_blank" rel="noopener noreferrer">@iamwendinggao</a></dd></div>
       </dl>
       <p class="back-link"><a href="./">← Back to home</a></p>
     </section>
   </main>
+  <dialog class="wechat-dialog" id="wechat-dialog" aria-label="WeChat QR code" closedby="any">
+    <form method="dialog">
+      <button class="wechat-dialog-close" type="submit" aria-label="Close WeChat QR code" autofocus>×</button>
+    </form>
+    <figure>
+      <img src="assets/wechat-qr.png" alt="WeChat QR code for wending_gao1" width="612" height="612">
+      <figcaption>Scan with WeChat to add me.</figcaption>
+    </figure>
+  </dialog>
+  <script>
+    const wechatLink = document.getElementById("wechat-link");
+    const wechatDialog = document.getElementById("wechat-dialog");
+
+    if (typeof wechatDialog.showModal === "function") {
+      wechatLink.setAttribute("aria-haspopup", "dialog");
+      wechatLink.addEventListener("click", (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        wechatDialog.showModal();
+      });
+    }
+  </script>
 </body>
 </html>
