@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Selected photographs by Wending Gao.">
+  <title>Gallery | Wending Gao</title>
+  <link rel="stylesheet" href="styles.css?v=20261126-2">
+  <link rel="stylesheet" href="gallery.css">
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient-orbit orbit-one"></span>
+    <span class="ambient-orbit orbit-two"></span>
+    <span class="ambient-symbol symbol-one">∂</span>
+    <span class="ambient-symbol symbol-two">∞</span>
+    <span class="ambient-symbol symbol-five">∫</span>
+  </div>
+  <main class="page gallery-page">
+    <header class="header">
+      <h1 id="gallery-title">Gallery</h1>
+      <a href="./">← <span>Back to </span>home</a>
+    </header>
+
+    <section aria-labelledby="gallery-title">
+      <div class="photographs">
+        <div class="spread mountains">
+          <a href="assets/gallery/mountain-road-2560.webp">
+            <img src="assets/gallery/mountain-road-880.webp"
+                 srcset="assets/gallery/mountain-road-480.webp 480w, assets/gallery/mountain-road-880.webp 880w, assets/gallery/mountain-road-1600.webp 1600w, assets/gallery/mountain-road-2560.webp 2560w"
+                 sizes="(max-width: 680px) 94vw, (max-width: 1136px) 63vw, 710px"
+                 width="1600" height="1295" fetchpriority="high"
+                 alt="A winding road leading to snow-covered peaks under deep blue clouds.">
+          </a>
+          <div class="pair">
+            <a href="assets/gallery/glacier-2560.webp">
+              <img src="assets/gallery/glacier-880.webp"
+                   srcset="assets/gallery/glacier-480.webp 480w, assets/gallery/glacier-880.webp 880w, assets/gallery/glacier-1600.webp 1600w, assets/gallery/glacier-2560.webp 2560w"
+                   sizes="auto, (max-width: 680px) 46vw, (max-width: 1136px) 32vw, 350px"
+                   width="1600" height="1295" loading="lazy"
+                   alt="Strings of colorful prayer flags crossing a view of a glacier.">
+            </a>
+            <a href="assets/gallery/ridge-2560.webp">
+              <img src="assets/gallery/ridge-880.webp"
+                   srcset="assets/gallery/ridge-480.webp 480w, assets/gallery/ridge-880.webp 880w, assets/gallery/ridge-1600.webp 1600w, assets/gallery/ridge-2560.webp 2560w"
+                   sizes="auto, (max-width: 680px) 46vw, (max-width: 1136px) 32vw, 350px"
+                   width="1600" height="1295" loading="lazy"
+                   alt="Prayer flags stretching across a rocky ridge under sunlit clouds.">
+            </a>
+          </div>
+        </div>
+
+        <div class="spread lights">
+          <div class="pair">
+            <a href="assets/gallery/fender-2560.webp">
+              <img src="assets/gallery/fender-880.webp"
+                   srcset="assets/gallery/fender-480.webp 480w, assets/gallery/fender-880.webp 880w, assets/gallery/fender-1600.webp 1600w, assets/gallery/fender-2560.webp 2560w"
+                   sizes="auto, (max-width: 680px) 46vw, (max-width: 1136px) 34vw, 370px"
+                   width="1600" height="1072" loading="lazy"
+                   alt="Overhead lights reflected in the curved red fender of a classic car.">
+            </a>
+            <a href="assets/gallery/convertible-2560.webp">
+              <img src="assets/gallery/convertible-880.webp"
+                   srcset="assets/gallery/convertible-480.webp 480w, assets/gallery/convertible-880.webp 880w, assets/gallery/convertible-1600.webp 1600w, assets/gallery/convertible-2560.webp 2560w"
+                   sizes="auto, (max-width: 680px) 46vw, (max-width: 1136px) 34vw, 370px"
+                   width="1600" height="1072" loading="lazy"
+                   alt="A white steering wheel and chrome mirror on a red convertible.">
+            </a>
+          </div>
+          <a href="assets/gallery/desert-lights-2560.webp">
+            <img src="assets/gallery/desert-lights-880.webp"
+                 srcset="assets/gallery/desert-lights-480.webp 480w, assets/gallery/desert-lights-880.webp 880w, assets/gallery/desert-lights-1600.webp 1600w, assets/gallery/desert-lights-2560.webp 2560w"
+                 sizes="auto, (max-width: 680px) 94vw, (max-width: 1136px) 60vw, 690px"
+                 width="1600" height="1200" loading="lazy"
+                 alt="An aerial view of rows of golden lights in the desert at nightfall.">
+          </a>
+        </div>
+      </div>
+    </section>
+    <footer>© Wending Gao</footer>
+  </main>
+
+  <dialog class="viewer" aria-label="Photograph viewer">
+    <button type="button" class="close" aria-label="Close viewer" autofocus>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 4 16 16M4 20 20 4"/></svg>
+    </button>
+    <div class="stage"><img alt=""></div>
+    <div class="controls">
+      <button type="button" class="previous" aria-label="Previous photograph">
+        <svg aria-hidden="true" viewBox="0 0 32 24"><path d="M30 12H2m10-9-10 9 10 9"/></svg>
+      </button>
+      <output aria-live="polite" aria-atomic="true"></output>
+      <button type="button" class="next" aria-label="Next photograph">
+        <svg aria-hidden="true" viewBox="0 0 32 24"><path d="M2 12h28M20 3l10 9-10 9"/></svg>
+      </button>
+    </div>
+  </dialog>
+</body>
+</html>

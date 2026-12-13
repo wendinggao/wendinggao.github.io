@@ -1,0 +1,163 @@
+.gallery-page {
+  --gutter: clamp(12px, 1.65vw, 20px);
+  max-width: 1136px;
+  padding-block: clamp(32px, 6vh, 72px) 48px;
+  font: 300 17px/1.5 "Averia Serif Libre", Georgia, serif;
+}
+
+.gallery-page .header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gallery-page h1 { line-height: 1.2; margin-right: auto; }
+.gallery-page section { margin-top: 28px; }
+.gallery-page footer {
+  margin-top: 44px;
+  padding-top: 22px;
+  border-top: 1px solid #303236;
+  font-size: 15px;
+  color: #a9afaf;
+}
+
+.gallery-page header a {
+  color: #bfc2c2;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.gallery-page header a:hover { color: #fff; }
+
+.viewer button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  width: 48px;
+  color: #d7dbda;
+  font: inherit;
+  cursor: pointer;
+}
+
+.viewer button:focus-visible { outline: 2px solid #94bac2; outline-offset: 3px; }
+.viewer button:hover { color: #fff; }
+.viewer svg {
+  width: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.photographs, .spread, .pair {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter);
+}
+
+.photographs a {
+  display: block;
+  min-width: 0;
+}
+
+.photographs img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.photographs [aria-haspopup] { cursor: zoom-in; }
+
+.pair { min-width: 0; }
+
+@media (min-width: 681px) {
+  /* Match the height of each pair plus its gutter, keeping all three frames intact. */
+  .mountains { --wide: 1.23552; --small: 1.23552; }
+  .lights { --wide: 1.33333; --small: 1.49192; }
+  .spread { flex-direction: row; }
+  .spread > a {
+    flex: calc(2 * var(--wide)) 0 calc(var(--wide) * var(--gutter));
+  }
+  .pair { flex: var(--small) 0 0; }
+}
+
+@media (max-width: 680px) {
+  .gallery-page { padding-inline: 18px; font-size: 15px; }
+  .gallery-page h1 { font-size: clamp(34px, 7.7vw, 42px); }
+  .gallery-page .header { padding-bottom: 16px; }
+  .gallery-page .header a { text-transform: capitalize; }
+  .gallery-page .header a span { display: none; }
+  .gallery-page section { margin-top: 18px; }
+  .pair { flex-direction: row; }
+  .pair a { flex: 1; }
+  .ambient { display: none; }
+}
+
+html:has(.viewer[open]) { overflow: hidden; }
+.viewer {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: none;
+  color: #d7dbda;
+  background: #000;
+}
+.viewer::backdrop { background: #000; }
+.viewer[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.viewer .close {
+  position: absolute;
+  z-index: 1;
+  right: 8px;
+  top: 8px;
+}
+.stage {
+  min-height: 0;
+  padding: 24px 64px 0;
+  display: grid;
+  place-items: center;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+.stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  /* Gradual lens falloff, keeping the center clear and detail in the corners. */
+  --vignette: radial-gradient(circle farthest-corner,
+    #000 24%, rgb(0 0 0 / 98%) 42%, rgb(0 0 0 / 93%) 55%,
+    rgb(0 0 0 / 85%) 69%, rgb(0 0 0 / 74%) 84%, rgb(0 0 0 / 60%) 100%);
+  -webkit-mask-image: var(--vignette);
+  mask-image: var(--vignette);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .viewer[open], .viewer[open]::backdrop { animation: viewer-in 280ms ease-out; }
+  @keyframes viewer-in { from { opacity: 0; } to { opacity: 1; } }
+}
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  padding: 10px 0 max(10px, env(safe-area-inset-bottom));
+  font: 300 16px/1.5 "Averia Serif Libre", Georgia, serif;
+  letter-spacing: 0.06em;
+}
+.controls svg { width: 28px; }
+.controls output { min-width: 72px; text-align: center; }
+
+@media (max-width: 680px) and (orientation: portrait) {
+  .stage { padding: 62px 0 0; }
+}
+@media (max-height: 500px) {
+  .stage { padding-top: 6px; }
+  .controls { padding: 0; }
+}
