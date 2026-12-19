@@ -1,0 +1,147 @@
+@font-face {
+  font-family: "Alegreya Sans SC";
+  src: url("../fonts/AlegreyaSansSC-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("../fonts/AlegreyaSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("../fonts/AlegreyaSans-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("../fonts/AlegreyaSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Spartan MB";
+  src: url("../fonts/SpartanMB-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Spartan MB";
+  src: url("../fonts/SpartanMB-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --paper:#fff3f1;
+  --ink:#3b0aff;
+  --muted:#766afb;
+  --rule:#ffdd99;
+  --wash:rgb(255 221 153 / 18%);
+  background:var(--paper);
+  color:var(--ink);
+  font:400 22px/1.45 "Alegreya Sans",sans-serif;
+}
+* {box-sizing:border-box}
+body,h1,h2,p {margin:0}
+h1,h2 {font-family:"Spartan MB",Avenir,sans-serif;line-height:1.125}
+sup {line-height:0}
+:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+main {max-width:1050px;margin:auto;padding:clamp(40px,6vw,86px) 24px 100px}
+header {text-align:center}
+h1 {font-size:clamp(46px,6vw,70px);font-weight:700;letter-spacing:-.025em}
+h1 span {display:block;max-width:880px;margin:16px auto 30px;font-size:clamp(23px,3.1vw,37px);line-height:1.26;font-weight:700;letter-spacing:-.025em;text-wrap:balance}
+.authors {font-weight:400;display:flex;justify-content:center;flex-wrap:wrap;gap:3px 20px;font-size:22px}
+.note {font-size:17px;margin:6px auto 12px}
+.venue {display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:4px 16px;font:22px 'Alegreya Sans SC',sans-serif}
+.venue span::after {content:"·";margin-left:16px}
+.venue a {color:inherit;text-decoration:none;font-weight:400}
+.venue a[aria-disabled] {color:var(--muted);cursor:default}
+.venue a[href]:hover {background:var(--wash)}
+#citation {max-width:748px;margin:auto}
+#citation pre {white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.55 monospace;margin:0}
+@media(max-width:520px){
+ .venue {font-size:20px}
+ .venue span {width:100%}
+ .venue span::after {content:none}
+ #citation pre {font-size:13px}
+}
+figure {margin:54px auto 0;max-width:890px}
+article,figcaption {max-width:748px;margin:auto}
+figcaption,caption {font-size:19px;line-height:1.4;font-style:italic;text-align:left}
+figcaption {margin-top:28px}
+article {font-size:22px;line-height:1.52}
+h2 {font-size:30px;margin:52px 0 18px;letter-spacing:-.02em}
+p+p:not(header p) {margin-top:16px}
+#results {margin-bottom:12px}
+.table-wrap {overflow-x:auto}
+table {width:100%;border-collapse:collapse;font-size:18px;line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap}
+caption,.legend {font-size:18px;line-height:1.4;font-style:italic}
+caption {padding-bottom:12px}
+.legend {margin:14px auto 0;max-width:748px}
+td,th {text-align:right;padding:5px 9px}
+th[scope="row"],th[rowspan]:first-child,.group th {text-align:left}
+th[scope="colgroup"] {text-align:center;border-bottom:1px solid var(--rule)}
+tbody th {font-weight:400}
+.group th {font-style:italic;background:var(--wash);padding-block:7px}
+tbody,table {border-block:1px solid var(--rule)}
+tbody tr:hover {background:var(--wash)}
+@media(max-width:680px){
+
+ main {padding:38px 20px 64px}
+ .authors {font-size:18px;gap:3px 14px;text-wrap:balance}
+ h1 span {margin:12px auto 21px}
+ figure {margin-top:36px}
+ article {font-size:20px}
+ h2 {font-size:24px;margin-top:38px;line-height:1.3}
+ figcaption,caption {font-size:17px}
+ table {font-size:16px}
+ th,td {padding:5px 3px}
+ .table-wrap {margin-right:-20px}
+ th[scope="row"],th[rowspan]:first-child {position:sticky;left:0;background:var(--paper);white-space:normal;min-width:136px;max-width:136px;overflow-wrap:anywhere}
+ td,th {padding:6px}
+}
+caption span,.group span {position:sticky;left:6px;display:inline-block}
+#method figure {width:min(890px,100vw - 64px);margin:24px 0 30px;position:relative;left:50%;transform:translateX(-50%)}
+#method figcaption {margin-top:16px}
+@media(max-width:680px){#method figure {width:100%}}
+
+/* The diagrams use the same type and ink as the article. */
+.diagram {display:grid;align-items:center;color:var(--ink)}
+.construction {grid-template-columns:1fr 4% 1fr 4% 1fr}
+.diagram svg:where(:not(.defs)) {display:block;width:100%;height:auto;overflow:visible}
+.diagram text {fill:currentColor;text-anchor:middle;font:22px "Alegreya Sans",sans-serif}
+.diagram .head {font:700 19px "Spartan MB",sans-serif;letter-spacing:-.45px}
+.diagram .point,.diagram .math {font:italic 20px "Alegreya Sans",sans-serif}
+.diagram .small {font-size:19px}
+.diagram .answer {font-weight:700}
+.triangle,.square,.next path,.line,.flow {stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;fill:none}
+.triangle,.tint {fill:rgb(255 221 153 / 25%)}
+.highlight,.audit span:first-child:before {fill:var(--rule);background:var(--rule)}
+.next path {stroke:var(--muted)}
+.audit {margin-top:20px;display:flex;justify-content:center;gap:6px 28px;flex-wrap:wrap;font-size:17px;text-align:center}
+.audit span:first-child:before {content:"";display:inline-block;width:13px;height:13px;margin-right:7px;vertical-align:-1px}
+.solver {position:relative;grid-template-columns:36fr 5fr 50fr;gap:2%;align-items:start}
+.defs {position:absolute}
+.flow {marker-end:url(#tip)}
+.solver .connector {position:absolute;inset:0;pointer-events:none}
+.solver .next {display:none}
+.solver svg:last-child {grid-column:3}
+.solver .head {font-size:21px}
+@media(max-width:760px) {
+ .diagram {display:flex;flex-direction:column;align-items:center;gap:12px}
+ .diagram svg:where(:not(.defs)) {max-width:310px}
+ .diagram svg.next {width:26px;height:32px;transform:rotate(90deg)}
+ .solver .connector {display:none}
+ .solver .next {display:block}
+ .solver svg:last-child {max-width:460px}
+ .solver svg:nth-child(2) {max-width:min(88%,330px)}
+ .audit {font-size:16px}
+}

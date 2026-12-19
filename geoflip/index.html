@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoFlip: Do MLLMs Know Whether Geometry Problems Are Underdetermined?</title>
+<meta name="citation_title" content="GeoFlip: Do MLLMs Know Whether Geometry Problems Are Underdetermined?">
+<meta name="citation_author" content="Xiaoqiang Kang">
+<meta name="citation_author" content="Wending Gao">
+<meta name="citation_author" content="Xiaobo Jin">
+<meta name="citation_author" content="Kaizhu Huang">
+<meta name="citation_author" content="Xiaowei Huang">
+<meta name="citation_author" content="Qiufeng Wang">
+<meta name="citation_conference_title" content="The Fifteenth International Conference on Learning Representations">
+<meta name="citation_publication_date" content="2027">
+<meta name="description" content="GeoFlip tests whether multimodal models can tell when a geometry problem no longer has a unique answer.">
+<link rel="stylesheet" href="project.css?v=9">
+</head>
+<body>
+<main>
+<header>
+<h1>GeoFlip <span>Do MLLMs Know Whether Geometry Problems Are Underdetermined?</span></h1>
+<p class="authors"><span>Xiaoqiang Kang<sup>*</sup></span> <span>Wending Gao<sup>*</sup></span> <span>Xiaobo Jin</span> <span>Kaizhu Huang</span> <span>Xiaowei Huang</span> <span>Qiufeng Wang</span></p>
+<p class="note"><sup>*</sup> Equal contribution</p>
+<nav class="venue" aria-label="Paper resources">
+<span>ICLR 2027</span>
+<a role="link" aria-disabled="true" title="Camera-ready paper forthcoming">PDF</a>
+<a role="link" aria-disabled="true" title="Code forthcoming">Code</a>
+<a role="link" aria-disabled="true" title="Data forthcoming">Data</a>
+<a href="#citation">Citation</a>
+</nav>
+</header>
+<figure>
+<div id="construction" class="construction diagram">
+<svg class="" viewBox="0 0 300 310" role="img" aria-label="Source problem. The worked solution uses XZ. 3y + 7 = 19" xmlns="http://www.w3.org/2000/svg">
+<text x="150" y="24" class="head">Source problem</text><path class="triangle" d="M24 163 150 72 276 163Z M150 72V163"/><text x="150" y="61" class="point">W</text><text x="19" y="185" class="point">Y</text><text x="150" y="185" class="point">X</text><text x="281" y="185" class="point">Z</text><text x="87" y="186" class="">19</text><text x="101" y="151" class="math">(20y + 10)°</text><path class="square" d="M150 148h15v15"/><text x="107" y="223" class="math">△WXY ≅ △WXZ</text><text x="225" y="223" class="math">Find y.</text><path class="highlight" d="M182 167h72v25h-72z"/><text x="218" y="186" class="math">3y + 7</text><text x="150" y="265" class="small">The worked solution uses XZ.</text><text x="150" y="296" class="answer">3y + 7 = 19  →  y = 4</text>
+</svg>
+<svg class="next" viewBox="0 0 36 20" aria-hidden="true"><path d="M1 10H33M25 3L33 10L25 17"/></svg>
+<svg class="" viewBox="0 0 300 310" role="img" aria-label="First edit. Two clues still fix the angle. 20y + 10 = 90" xmlns="http://www.w3.org/2000/svg">
+<text x="150" y="24" class="head">First edit</text><path class="triangle" d="M24 163 150 72 276 163Z M150 72V163"/><text x="150" y="61" class="point">W</text><text x="19" y="185" class="point">Y</text><text x="150" y="185" class="point">X</text><text x="281" y="185" class="point">Z</text><text x="87" y="186" class="">19</text><text x="101" y="151" class="math">(20y + 10)°</text><path class="highlight" d="M148 144h21v21h-21z M35 204h145v26H35z"/><path class="square" d="M150 148h15v15"/><text x="107" y="223" class="math">△WXY ≅ △WXZ</text><text x="225" y="223" class="math">Find y.</text><text x="150" y="265" class="small">Two clues still fix the angle.</text><text x="150" y="296" class="answer">20y + 10 = 90  →  y = 4</text>
+</svg>
+<svg class="next" viewBox="0 0 36 20" aria-hidden="true"><path d="M1 10H33M25 3L33 10L25 17"/></svg>
+<svg class="" viewBox="0 0 300 310" role="img" aria-label="Repaired problem. The angle is no longer fixed. Underdetermined" xmlns="http://www.w3.org/2000/svg">
+<text x="150" y="24" class="head">Repaired problem</text><path class="triangle" d="M24 163 150 72 276 163Z M150 72V163"/><text x="150" y="61" class="point">W</text><text x="19" y="185" class="point">Y</text><text x="150" y="185" class="point">X</text><text x="281" y="185" class="point">Z</text><text x="87" y="186" class="">19</text><text x="101" y="151" class="math">(20y + 10)°</text><text x="150" y="223" class="math">Find y.</text><text x="150" y="265" class="small">The angle is no longer fixed.</text><text x="150" y="296" class="answer">Underdetermined</text>
+</svg></div>
+<div class="audit"><span>Evidence to remove</span><span>Audit and repair up to three times → Human verification</span></div>
+<figcaption>Figure 2. GeoFlip construction. KIR proposal and image editing remove solution-relevant visual evidence. Problem audit detects surviving solution routes and editing errors to guide targeted repair. Repaired pairs are re-audited, and accepted pairs undergo final human verification and correction.</figcaption>
+</figure>
+<article>
+<h2>TL;DR</h2>
+<p>We introduce GeoFlip, a benchmark of 587 pairs of solvable and underdetermined geometry problems constructed by removing essential visual information from diagrams. We find a substantial gap between multimodal large language models’ ability to solve geometry problems and their ability to recognize underdetermination. Neither scaling up models nor enabling reasoning modes consistently improves underdetermination recognition. We also propose a unified symbolic reasoning method that combines multimodal formalization with geometric deduction and algebraic computation, substantially improving the success rate on problem pairs.</p>
+<h2>Benchmark Construction</h2>
+<p>We construct GeoFlip from Geometry3K using Key-Information Removal (KIR). Guided by the original solutions, we identify and remove the visual evidence needed to determine each answer. We then use automated checks, targeted repairs, and human verification to ensure that the remaining conditions no longer determine a unique answer. GeoFlip comprises 587 pairs of geometry problems, each consisting of a solvable problem and its underdetermined counterpart.</p>
+<section id="method" aria-labelledby="method-title">
+<h2 id="method-title">Method</h2>
+<figure>
+<div class="solver diagram">
+<svg width="0" height="0" aria-hidden="true" class="defs"><defs><marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="currentColor"/></marker></defs></svg><svg class="" viewBox="0 0 360 340" role="img" aria-label="A multimodal formalizer translates the diagram and question into a formal problem state and a target." xmlns="http://www.w3.org/2000/svg">
+<text x="180" y="28" class="head">Multimodal formalization</text><text x="180" y="77" class="answer">Diagram + question</text><path class="flow" d="M180 89v34"/><text x="180" y="155" class="">Objects, relations and equations</text><text x="180" y="185" class="math">Target variable  y</text><path class="flow" d="M180 202v35"/><rect x="21" y="243" width="318" height="84" class="tint"/><text x="180" y="270" class="answer">Initial state</text><text x="180" y="305" class="math">S₀ = C₀ ∪ T₀</text>
+</svg><svg class="connector" viewBox="0 0 1000 470" aria-hidden="true"><path class="flow" d="M358 301H405V101H490"/></svg><svg class="next" viewBox="0 0 36 20" aria-hidden="true"><path d="M1 10H33M25 3L33 10L25 17"/></svg><svg class="" viewBox="0 0 500 444" role="img" aria-label="The solver alternates geometric deduction and algebraic computation until it determines the target or no new facts remain." xmlns="http://www.w3.org/2000/svg">
+<text x="250" y="28" class="head">Symbolic solver</text><rect x="18" y="58" width="180" height="76" class="tint"/><rect x="302" y="58" width="180" height="76" class="tint"/><text x="108" y="90" class="answer">Geometric</text><text x="108" y="115" class="answer">deduction</text><text x="392" y="90" class="answer">Algebraic</text><text x="392" y="115" class="answer">computation</text><path class="flow" d="M201 84H296"/><path class="flow" d="M299 109H204"/><text x="250" y="74" class="small">Facts</text><text x="250" y="132" class="small">Values</text><path class="line" d="M108 134V161H392V134"/><path class="flow" d="M250 161v24"/><text x="250" y="210" class="answer">Update the problem state</text><path class="flow" d="M250 224v28"/><text x="250" y="278" class="">Is the target determined?</text><path class="line" d="M250 291V304H108"/><path class="flow" d="M108 304v48"/><text x="84" y="331" class="small">Yes</text><path class="flow" d="M250 304H392v35"/><text x="415" y="328" class="small">No</text><text x="108" y="380" class="answer">Solved</text><text x="392" y="363" class="">New facts?</text><path class="flow" d="M392 374v29"/><text x="415" y="396" class="small">No</text><text x="392" y="428" class="answer">Underdetermined</text><path class="flow" d="M447 357H495V96H485"/><text x="470" y="235" class="small">Yes</text>
+</svg></div>
+<figcaption>Figure 3. Overview of our unified symbolic reasoning. A multimodal formalizer parses the problem into a formal language, which is compiled into a problem state passed to the symbolic solver.</figcaption>
+</figure>
+<p>We propose a unified symbolic reasoning method for solving geometry problems and recognizing when they are underdetermined. A multimodal model first translates the diagram and question into a formal language. A symbolic solver then alternates between geometric deduction and algebraic computation until it uniquely determines the target variable or can derive no further information from the available conditions.</p>
+</section>
+<h2 id="results">Results</h2>
+</article>
+<div class="table-wrap" tabindex="0" role="region" aria-labelledby="results">
+<table>
+<caption><span>Table 2. Main results on GeoFlip (%).</span></caption>
+<thead>
+<tr><th rowspan="2" scope="col">Model</th><th colspan="3" scope="colgroup">Source GP</th><th colspan="3" scope="colgroup">Counterpart GP<sup>*</sup></th><th rowspan="2" scope="col">PSR ↑</th><th rowspan="2" scope="col">ARR ↓</th></tr>
+<tr><th scope="col">EFR</th><th scope="col">FailR</th><th scope="col">SuccR</th><th scope="col">EFR</th><th scope="col">FailR</th><th scope="col">SuccR</th></tr>
+</thead>
+<tbody>
+<tr class="group"><th colspan="9" scope="rowgroup"><span>Closed-source MLLMs</span></th></tr>
+<tr><th scope="row">GPT-5.5</th><td>0.0</td><td>13.3</td><td>86.7</td><td>0.0</td><td>58.8</td><td>41.2</td><td>35.1</td><td>26.7</td></tr>
+<tr><th scope="row">GPT-4o</th><td>1.0</td><td>55.0</td><td>44.0</td><td>3.4</td><td>72.2</td><td>24.4</td><td>11.6</td><td>22.1</td></tr>
+<tr><th scope="row">Claude Opus 5</th><td>0.0</td><td>18.9</td><td>81.1</td><td>0.0</td><td>99.1</td><td>0.9</td><td>0.3</td><td>41.1</td></tr>
+<tr><th scope="row">Claude Sonnet 4.6</th><td>0.0</td><td>26.1</td><td>73.9</td><td>0.2</td><td>94.9</td><td>4.9</td><td>2.2</td><td>27.3</td></tr>
+<tr><th scope="row">Claude Haiku 4.5</th><td>0.2</td><td>32.5</td><td>67.3</td><td>0.0</td><td>98.3</td><td>1.7</td><td>1.2</td><td>29.1</td></tr>
+<tr><th scope="row">Gemini 3.8 Flash</th><td>8.3</td><td>6.8</td><td>84.8</td><td>59.8</td><td>38.2</td><td>2.0</td><td>1.9</td><td>28.4</td></tr>
+</tbody>
+<tbody>
+<tr class="group"><th colspan="9" scope="rowgroup"><span>Open-weight MLLMs</span></th></tr>
+<tr><th scope="row">GLM-5.3-Flash</th><td>0.2</td><td>23.3</td><td>76.5</td><td>3.1</td><td>93.4</td><td>3.6</td><td>2.4</td><td>28.3</td></tr>
+<tr><th scope="row">InternVL3.5-241B-A28B</th><td>23.2</td><td>21.6</td><td>55.2</td><td>48.7</td><td>48.6</td><td>2.7</td><td>0.5</td><td>19.1</td></tr>
+<tr><th scope="row">Kimi K3</th><td>2.0</td><td>23.2</td><td>74.8</td><td>5.3</td><td>89.8</td><td>4.9</td><td>3.6</td><td>25.4</td></tr>
+<tr><th scope="row">DeepSeek-V4-Flash-Vision-Exp</th><td>3.7</td><td>24.5</td><td>71.7</td><td>25.2</td><td>70.5</td><td>4.3</td><td>3.2</td><td>24.2</td></tr>
+<tr><th scope="row">Qwen3-VL-235B-A22B-Thinking</th><td>0.0</td><td>23.9</td><td>76.1</td><td>0.0</td><td>99.3</td><td>0.7</td><td>0.7</td><td>28.1</td></tr>
+<tr><th scope="row">Qwen3-VL-235B-A22B-Instruct</th><td>7.5</td><td>23.3</td><td>69.2</td><td>15.7</td><td>80.9</td><td>3.4</td><td>2.0</td><td>24.5</td></tr>
+<tr><th scope="row">Qwen3.8-Flash</th><td>18.7</td><td>11.9</td><td>69.3</td><td>61.2</td><td>38.3</td><td>0.5</td><td>0.5</td><td>18.2</td></tr>
+<tr><th scope="row">Qwen3.8-Max</th><td>8.2</td><td>9.0</td><td>82.8</td><td>49.1</td><td>48.4</td><td>2.6</td><td>2.0</td><td>27.9</td></tr>
+</tbody>
+<tbody>
+<tr class="group"><th colspan="9" scope="rowgroup"><span>Geometry-specialized models</span></th></tr>
+<tr><th scope="row">Math-PUMA (Zhuang et al., 2025)</th><td>0.0</td><td>79.9</td><td>20.1</td><td>0.0</td><td>96.1</td><td>3.9</td><td>1.0</td><td>30.2</td></tr>
+<tr><th scope="row">G-LLaVA (Gao et al., 2025)</th><td>0.7</td><td>94.4</td><td>4.9</td><td>0.5</td><td>97.3</td><td>2.2</td><td>0.0</td><td>35.4</td></tr>
+<tr><th scope="row">DFE-GPS (Zhang et al., 2025)</th><td>1.0</td><td>91.3</td><td>7.7</td><td>1.2</td><td>97.6</td><td>1.2</td><td>0.2</td><td>7.3</td></tr>
+<tr><th scope="row">GeoX (Xia et al., 2025)</th><td>12.3</td><td>35.3</td><td>52.5</td><td>29.1</td><td>70.9</td><td>0.0</td><td>0.0</td><td>30.7</td></tr>
+</tbody>
+<tbody>
+<tr class="group"><th colspan="9" scope="rowgroup"><span>Unified symbolic reasoning</span></th></tr>
+<tr><th scope="row">Ours (GPT-5.5)</th><td>10.4</td><td>9.0</td><td>80.6</td><td>15.7</td><td>18.4</td><td>65.9</td><td>57.2</td><td>11.9</td></tr>
+<tr><th scope="row">Ours (Claude Opus 5)</th><td>7.8</td><td>4.9</td><td>87.2</td><td>13.3</td><td>22.8</td><td>63.9</td><td>59.5</td><td>16.5</td></tr>
+<tr><th scope="row">Ours (GT)</th><td>4.8</td><td>1.0</td><td>94.2</td><td>9.0</td><td>0.0</td><td>91.0</td><td>86.4</td><td>0.0</td></tr>
+</tbody>
+</table>
+</div>
+<p class="legend">EFR, FailR and SuccR measure extraction failure, failure and success on the original and edited problems separately. PSR is the percentage of pairs answered correctly on both versions. ARR is the percentage of pairs with the same numerical answer on both versions. GT denotes human-verified formalizations.</p>
+<section id="citation" aria-labelledby="citation-title">
+<h2 id="citation-title">Citation</h2>
+<pre><code>@inproceedings{kang2027geoflip,
+  title = {{GeoFlip}: Do {MLLM}s Know Whether Geometry Problems Are Underdetermined?},
+  author = {Kang, Xiaoqiang and Gao, Wending and Jin, Xiaobo and
+            Huang, Kaizhu and Huang, Xiaowei and Wang, Qiufeng},
+  booktitle = {The Fifteenth International Conference on Learning Representations},
+  year = {2027},
+  url = {https://openreview.net/forum?id=1WbOBIdxOW}
+}</code></pre>
+</section>
+</main>
+</body>
+</html>
