@@ -5,22 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Selected photographs by Wending Gao.">
   <title>Gallery | Wending Gao</title>
-  <link rel="stylesheet" href="styles.css?v=20261126-2">
-  <link rel="stylesheet" href="gallery.css">
-  <script src="gallery.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=columns20">
+  <link rel="stylesheet" href="gallery.css?v=columns20">
+  <script src="gallery.js?v=20261219-8" defer></script>
 </head>
 <body>
-  <div class="ambient" aria-hidden="true">
-    <span class="ambient-orbit orbit-one"></span>
-    <span class="ambient-orbit orbit-two"></span>
-    <span class="ambient-symbol symbol-one">∂</span>
-    <span class="ambient-symbol symbol-two">∞</span>
-    <span class="ambient-symbol symbol-five">∫</span>
-  </div>
   <main class="page gallery-page">
-    <header class="header">
+    <header class="header subpage-header">
       <h1 id="gallery-title">Gallery</h1>
-      <a href="./">← <span>Back to </span>home</a>
     </header>
 
     <section aria-labelledby="gallery-title">
@@ -85,14 +77,13 @@
     <button type="button" class="close" aria-label="Close viewer" autofocus>
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 4 16 16M4 20 20 4"/></svg>
     </button>
-    <div class="stage"><img alt=""></div>
+    <div class="stage" aria-live="polite"></div>
     <div class="controls">
       <button type="button" class="previous" aria-label="Previous photograph">
-        <svg aria-hidden="true" viewBox="0 0 32 24"><path d="M30 12H2m10-9-10 9 10 9"/></svg>
+        <svg aria-hidden="true" viewBox="0 0 32 24"><path d="M21 3 11 12 21 21"/></svg>
       </button>
-      <output aria-live="polite" aria-atomic="true"></output>
       <button type="button" class="next" aria-label="Next photograph">
-        <svg aria-hidden="true" viewBox="0 0 32 24"><path d="M2 12h28M20 3l10 9-10 9"/></svg>
+        <svg aria-hidden="true" viewBox="0 0 32 24"><path d="M11 3 21 12 11 21"/></svg>
       </button>
     </div>
   </dialog>

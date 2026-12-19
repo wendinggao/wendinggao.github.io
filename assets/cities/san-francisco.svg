@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 252" preserveAspectRatio="none" fill="#ffdd99">
+  <title>San Francisco — Golden Gate, suspension span</title>
+  <defs>
+    <pattern id="hangers" width="13" height="252" patternUnits="userSpaceOnUse">
+      <path d="M3 0V252" stroke="#ffdd99" stroke-width="1.2"/>
+    </pattern>
+    <path id="cable" d="M-12 46Q186 329 387 18Q437 106 487 134"/>
+    <g id="pier">
+      <path d="M0 3h8l3 214h-17L-2 53V7h2zM-9 218H14v7H-9zM-13 226h31v6h-31z"/>
+      <path d="M3 0h2v5H3z"/>
+    </g>
+  </defs>
+  <path d="M-12 46Q186 329 387 18Q437 106 487 134V184H-12Z" fill="url(#hangers)"/>
+  <use href="#cable" stroke="#ffdd99" stroke-width="3.4" fill="none"/>
+  <path d="M-10 64Q211 339 427 18Q462 80 488 90" stroke="#ffdd99" stroke-width="1.45" fill="none"/>
+  <use href="#pier" x="383" y="13"/>
+  <use href="#pier" x="423" y="13"/>
+  <path d="M389 22h36v10h-36zM389 38h36v4h-36zM389 61h36v7h-36zM389 88h36v7h-36zM389 117h36v7h-36zM389 146h36v7h-36zM389 204h36v8h-36z"/>
+  <path d="M0 182h480v3H0zM0 188h480v7H0zM331 246h149v1H331z"/>
+</svg>

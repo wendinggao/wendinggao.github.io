@@ -1,296 +1,314 @@
 @font-face {
-  font-family: "Averia Serif Libre";
-  src: url("fonts/AveriaSerifLibre-Light.ttf") format("truetype");
+  font-family: "Alegreya Sans SC";
+  src: url("fonts/AlegreyaSansSC-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Spartan MB";
+  src: url("fonts/SpartanMB-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("fonts/AlegreyaSans-Light.ttf") format("truetype");
   font-weight: 300;
   font-display: swap;
 }
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("fonts/AlegreyaSans-LightItalic.ttf") format("truetype");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
 
 @font-face {
-  font-family: "Averia Serif Libre";
-  src: url("fonts/AveriaSerifLibre-Regular.ttf") format("truetype");
+  font-family: "Alegreya Sans";
+  src: url("fonts/AlegreyaSans-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("fonts/AlegreyaSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("fonts/AlegreyaSans-Italic.ttf") format("truetype");
   font-weight: 400;
+  font-style: italic;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Delius";
-  src: url("fonts/Delius-Regular.ttf") format("truetype");
+  font-family: "Alegreya Sans";
+  src: url("fonts/AlegreyaSans-Regular.ttf") format("truetype");
   font-weight: 400;
+  font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Caveat";
-  src: url("fonts/Caveat.ttf") format("truetype");
-  font-weight: 400 700;
+  font-family: "Spartan MB";
+  src: url("fonts/SpartanMB-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Patrick Hand";
-  src: url("fonts/PatrickHand-Regular.ttf") format("truetype");
-  font-weight: 400;
+  font-family: "Spartan MB";
+  src: url("fonts/SpartanMB-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Ma Shan Zheng";
-  src: url("fonts/MaShanZheng-Regular.ttf") format("truetype");
+  font-family: "Spartan MB";
+  src: url("fonts/SpartanMB-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
   font-display: swap;
 }
 
 :root {
-  color-scheme: dark;
-  font-family: "Patrick Hand", cursive;
-  color: #e7e9eb;
-  background: #000;
+  --paper: #fff3f1;
+  --ink: #3b0aff;
+  --muted: #766afb;
+  --rule: #ffdd99;
+  --wash: rgb(255 221 153 / 18%);
+  --pad: clamp(26px, 3.2vw, 42px);
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 clamp(20px, 1.6vw, 22px)/1.45 "Alegreya Sans", sans-serif;
 }
+* {box-sizing: border-box}
+body, h1, h2, h3, p, dl, dd {margin:0}
+a {color:inherit; text-decoration:none; font-weight:700}
+a:hover, .bio-toggle:hover {color:var(--muted)}
+:focus-visible {outline:2px solid currentColor; outline-offset:3px}
+h1,h2,h3 {font-family:"Spartan MB", Avenir, sans-serif; font-weight:700}
+h1,h2 {font-size:clamp(37px,3.5vw,47px); line-height:1.125}
+h3 {font-size:20px; line-height:1.4}
+.columns {position:relative;display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); max-width:1560px; margin:auto}
+.columns > section {padding:var(--pad) var(--pad) 60px}
+@media (min-width:1024px) {
+  .columns::before, .columns::after {
+    content:"";
+    position:absolute;
+    inset-block:0;
+    width:1px;
+    background:var(--rule);
+    transform:scaleX(.5);
+    transform-origin:left;
+    pointer-events:none;
+    z-index:1;
+  }
+  .columns::before {left:33.333333%}
+  .columns::after {left:66.666667%}
+}
+.bio header {min-height:clamp(110px,9.7vw,128px)}
+.columns h2 {margin-bottom:20px}
+.bio header, .subpage-header {display:flex; justify-content:space-between; gap:12px}
+.bio h1 {font-weight:800}
+.bio > p a {
+  color:inherit;
+  font-weight:inherit;
+  text-decoration:underline rgba(59, 10, 255, .4);
+}
+.bio > p a:is(:hover,:focus-visible) {text-decoration-color:currentColor}
+nav,.bio-toggle {display:none}
+#interests {margin-top:1.35em}
+.design-credit {
+  margin-top:auto;
+  padding-top:24px;
+  font-size:16px;
+  line-height:1.4;
+  color:var(--muted);
+}
+.design-credit a {
+  font-weight:400;
+  text-decoration:underline rgba(59,10,255,.4);
+}
+.design-credit a:is(:hover,:focus-visible) {color:var(--ink);text-decoration-color:currentColor}
+@media (min-width:1024px) {
+  .columns > .bio {display:flex;flex-direction:column;padding-bottom:24px}
+  .bio > * {flex:none}
+  .columns > section {
+    min-height:0;
+    height:100vh;
+    height:100dvh;
+    overflow-y:auto;
+    overscroll-behavior-y:contain;
+  }
+}
+.publication h3 a {font-weight:inherit;color:inherit}
+.publication h3 a::after {
+  content:"";
+  position:absolute;
+  inset:0 calc(-1 * var(--pad));
+  z-index:1;
+}
+.entry {display:block; font-weight:400; cursor:pointer}
+.entry:hover {color:inherit}
+.publication,.entry {position:relative; isolation:isolate; padding-bottom:26px}
+.column-intro {
+  font:300 22px/32px "Alegreya Sans", sans-serif;
+  padding-bottom:24px;
+  text-wrap:balance;
+}
+@media (min-width:1024px) and (max-width:1279px) {
+  .column-intro {
+    font-size:clamp(19px,1.86vw,22px);
+    line-height:1.45;
+    margin-right:-12px;
+  }
+}
+.publication,.entry {padding-top:26px}
+.publication::after,.entry::after {
+  content:""; position:absolute; top:0;left:0;right:calc(-1 * var(--pad));height:1px;background:var(--rule);
+  transform:scaleY(.5);transform-origin:top;pointer-events:none;
+}
+.publication::before,.entry::before {
+  content:"";position:absolute;inset:0 calc(-1 * var(--pad));z-index:-1;transition:background-color 80ms linear;
+}
+@media (hover:hover) {
+  :is(.entry,.publication):hover::before {background:var(--wash)}
+}
+:is(.entry,.publication):focus-within::before {background:var(--wash)}
+.publication h3, .entry h3 {font-size:22px;line-height:32px;font-weight:600}
+.publication p, .entry p {font-size:17px;line-height:21px;font-weight:300}
+.publication .publication-authors {margin-top:14px}
+.publication-venue, .publication-note {color:var(--muted);margin-top:7px}
+.publication .publication-note {font-size:16px}
+.author-self {font-weight:700}
+sup {line-height:0}
+.page {padding:var(--pad);margin:auto}
+.subpage-header {align-items:center}
+nav a {font:400 19px/1.4 "Alegreya Sans SC",sans-serif;color:var(--muted)}
+nav a:hover {color:var(--ink)}
+.contact-page {max-width:960px}
+.contact-page section {display:grid; grid-template-columns:1fr 1fr; gap:32px;margin-top:72px}
+.contact-list {font-size:19px;overflow-wrap:anywhere}
+.contact-list > div {
+  position:relative;
+  display:grid;
+  grid-template-columns:70px 1fr;
+  gap:12px;
+  margin-inline:-12px;
+  padding:8px 12px;
+  transition:background-color 80ms linear;
+}
+.contact-list > div:first-child {margin-top:-8px}
+.contact-list > div:hover, .contact-list > div:has(:focus-visible) {background:var(--wash)}
+.contact-value, .contact-value:hover {font-weight:400;color:var(--ink)}
+.contact-list a::after {content:"";position:absolute;inset:0}
+dt {color:var(--muted)}
+@media(max-width:1023px) {
+  :root {--pad:16px; font-size:20px;line-height:1.4}
+  .columns,.contact-page {display:block;max-width:680px;margin:auto}
+  .columns > section {min-height:0;padding:18px var(--pad) 38px}
+  .bio header {min-height:0;margin-bottom:16px}
+  h1,h2,.gallery-page h1 {font-size:22px;line-height:28px;font-weight:800;letter-spacing:.2px}
+  .bio br {display:none}
+  .bio header {align-items:baseline}
+  .bio header nav {display:flex;gap:12px}
+  .bio-toggle:not([hidden]) {
+    display:inline;
+    cursor:pointer;
+    font:italic 400 17px/1 "Alegreya Sans",sans-serif;
+    color:var(--muted);
+    background:none;
+    border:0;
+    padding:0 0 0 .25em;
+    white-space:nowrap;
+  }
+  #interests {margin-top:10px}
+  .publication h3, .entry h3 {font-size:20px;line-height:28px}
+  .publication p, .entry p {font-size:18px;line-height:22px}
+  .publication,.entry {padding:19px 0}
+  .columns h2 {margin-bottom:0}
+  .column-intro {font-size:20px;line-height:28px;font-style:italic;padding-bottom:14px}
+  h3 {font-size:18px}
+  .contact-page section {display:block;margin-top:48px}
+  .contact-page p {margin-bottom:24px}
+}
+@media(max-width:355px) {.bio header nav {gap:8px} .bio header nav a {font-size:16px}}
 
-* { box-sizing: border-box; }
+.author-self {white-space:nowrap}
 
-body { margin: 0; }
-
-.ambient {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
+/* Keep each drawing independent of the full-width hover wash. */
+.publication h3::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * var(--pad));
   pointer-events: none;
-  z-index: -1;
-  color: #94bac2;
+  z-index: -2;
+  background-repeat: no-repeat;
+  opacity: .5;
+}
+.san-francisco h3::before {
+  background-image: url("assets/cities/san-francisco.svg?v=3");
+  background-size: 100% 96%;
+  mask-image: linear-gradient(90deg, #0009, #0009 55%, black 79%);
+  background-position: center;
+}
+.sydney h3::before {
+  background-image: url("assets/cities/sydney.svg?v=3");
+  background-size: min(48%, 240px) auto;
+  background-position: right 8px center;
+}
+.atlanta h3::before {
+  background-image: url("assets/cities/atlanta.svg?v=3");
+  background-size: 100% auto;
+  background-position: bottom right;
+}
+.publication h3 {padding-right:17%;text-wrap:balance}
+.publication p {max-width:82%}
+.sydney h3 {padding-right:24%}
+@media (max-width: 360px) {
+  .publication h3 {padding-right: 5%}
+  .publication p {max-width: 92%}
 }
 
-.ambient-orbit, .ambient-symbol { position: absolute; }
-
-.ambient-orbit {
-  border: 1px solid rgba(148, 186, 194, 0.23);
-  border-radius: 50%;
-  animation: orbit-drift 14s ease-in-out infinite alternate;
+/* Reserve a separate illustration area for the full height of each entry. */
+.entry p {
+  width:min(180px, 56%);
+  margin-top:32px;
+  text-wrap:pretty;
 }
-
-.orbit-one {
-  width: 320px;
-  height: 320px;
-  left: -205px;
-  top: 48%;
-  border-right-color: rgba(148, 186, 194, 0.34);
+.entry h3::before {
+  content:"";
+  position:absolute;
+  z-index:-2;
+  top:50%;
+  right:calc(14px - var(--pad));
+  transform:translateY(-50%);
+  width:min(49%, 192px);
+  aspect-ratio:185/155;
+  background:center / contain no-repeat;
+  opacity:.65;
+  pointer-events:none;
 }
-
-.orbit-two {
-  width: 240px;
-  height: 240px;
-  right: -145px;
-  top: 14%;
-  border-left-color: rgba(148, 186, 194, 0.31);
-  animation-duration: 17s;
-  animation-direction: alternate-reverse;
+#contact-entry::before {background-image:url("assets/conversation.svg")}
+#gallery-entry::before {
+  background-image:url("assets/film.svg?v=3");
+  right:calc(-1 * var(--pad));
+  width:min(53%, 210px);
+  aspect-ratio:200/148;
 }
-
-.ambient-symbol {
-  font-family: Georgia, serif;
-  font-size: 19px;
-  opacity: 0.38;
-  animation: symbol-drift 4.5s ease-in-out infinite alternate;
+@media (max-width:1023px) {
+  .entry p {width:min(58%, 320px);margin-top:14px}
+  .entry h3::before {width:min(39%, 185px);right:0}
+  #gallery-entry::before {width:min(44%, 205px)}
 }
-
-.symbol-one { left: 7%; top: 24%; }
-.symbol-two { right: 9%; top: 47%; animation-delay: -5s; }
-.symbol-three { left: 18%; top: 77%; font-size: 15px; animation-delay: -9s; }
-.symbol-four { right: 25%; top: 83%; font-size: 16px; animation-delay: -3s; }
-.symbol-five { right: 14%; top: 69%; animation-delay: -11s; }
-
-@keyframes symbol-drift {
-  from { transform: translate(-14px, -38px) rotate(-12deg); opacity: 0.3; }
-  to { transform: translate(14px, 38px) rotate(12deg); opacity: 0.5; }
-}
-
-@keyframes orbit-drift {
-  from { transform: translateY(-28px) scale(0.95); }
-  to { transform: translateY(28px) scale(1.05); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ambient-orbit, .ambient-symbol { animation: none; }
-}
-
-
-.page {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 72px 32px 100px;
-}
-
-.header {
-  padding-bottom: 28px;
-  border-bottom: 1px solid #303236;
-}
-
-h1 {
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 12px 20px;
-  font-family: "Caveat", cursive;
-  font-size: 48px;
-  font-weight: 500;
-  letter-spacing: 0;
-}
-
-.chinese-name {
-  font-family: "Ma Shan Zheng", STKaiti, KaiTi, serif;
-  font-size: 0.6em;
-  font-weight: 400;
-  letter-spacing: 0.04em;
-}
-
-section { margin-top: 48px; }
-
-.about-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 180px;
-  gap: 32px;
-  align-items: start;
-}
-.about-portrait {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 6px;
-}
-
-h2 {
-  margin: 0 0 19px;
-  color: #e7e9eb;
-  font-family: "Caveat", cursive;
-  font-size: 33px;
-  font-weight: 500;
-}
-
-p, li {
-  font-size: 17px;
-  line-height: 1.75;
-}
-
-section p { margin: 0; color: #bfc2c2; font-family: "Averia Serif Libre", Georgia, serif; font-weight: 300; }
-section p + p { margin-top: 1em; }
-
-.xjtlu-crest {
-  display: inline-block;
-  position: relative;
-  width: 0.82em;
-  height: 1.04em;
-  margin-right: 0.25em;
-  overflow: hidden;
-  vertical-align: -0.17em;
-  clip-path: polygon(4% 2%, 96% 2%, 96% 45%, 89% 67%, 74% 85%, 50% 96%, 26% 85%, 11% 67%, 4% 45%);
-}
-.xjtlu-crest img {
-  position: absolute;
-  width: 7.72em;
-  max-width: none;
-  height: auto;
-  left: -1.06em;
-  top: -1.06em;
-}
-
-article + article { margin-top: 1.8em; }
-.publication h3 {
-  margin: 0 0 5px;
-  color: #e1e3e2;
-  font: 400 17px/1.6 "Averia Serif Libre", Georgia, serif;
-}
-.publication h3 a { text-decoration: none; }
-.publication p { line-height: 1.65; }
-.publication p + p { margin-top: 2px; }
-.publication .publication-authors { color: #b9bdbd; }
-.publication .publication-venue { color: #9fa5a5; }
-.publication .publication-note { color: #9fa5a5; font-size: 15px; }
-.author-self { color: #e1e3e2; font-weight: 400; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #838989; }
-
-ul { margin: 0; padding-left: 22px; }
-li + li { margin-top: 3px; }
-
-a { color: #d7dbda; text-decoration: underline; text-decoration-color: #777e7e; text-underline-offset: 4px; }
-a:hover { color: #fff; text-decoration-color: currentColor; }
-a:focus-visible { outline: 2px solid #c6c6c6; outline-offset: 3px; }
-
-@media (max-width: 600px) {
-  .page { padding: 44px 22px 72px; }
-  h1 { font-size: 42px; }
-  section { margin-top: 34px; }
-  .about-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .about-portrait { width: min(180px, 100%); }
-}
-
-
-.contact-list {
-  display: grid;
-  gap: 14px;
-  margin: 28px 0 32px;
-  font: 300 17px/1.75 "Averia Serif Libre", Georgia, serif;
-}
-.contact-list > div { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 16px; }
-.contact-list dt { color: #a1a7a7; }
-.contact-list dd { margin: 0; color: #d8dcda; font-weight: 400; min-width: 0; }
-.contact-list a { color: inherit; text-decoration: none; cursor: pointer; }
-.back-link a { color: #a9afaf; }
-.contact-value {
-  display: inline-block;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-  cursor: text;
-  transition: color 180ms ease, text-shadow 180ms ease, transform 180ms ease;
-}
-.contact-value:hover {
-  color: #f4f4f4;
-  text-shadow: 0 0 10px rgba(220, 230, 230, 0.35);
-  transform: translateY(-2px);
-}
-@media (prefers-reduced-motion: reduce) {
-  .contact-value { transition: none; }
-  .contact-value:hover { transform: none; }
-}
-
-.wechat-dialog {
-  width: min(320px, calc(100% - 32px));
-  max-height: calc(100% - 32px);
-  padding: 18px 22px 19px;
-  border: 1px solid #303236;
-  border-radius: 6px;
-  color: #e7e9eb;
-  background: #000;
-  text-align: center;
-}
-.wechat-dialog:not([open]) { display: none; }
-.wechat-dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
-.wechat-dialog figure {
-  width: min(255px, 100%);
-  margin: 0 auto;
-}
-.wechat-dialog img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.wechat-dialog figcaption {
-  padding-top: 11px;
-  border-top: 1px solid #303236;
-  color: #bfc2c2;
-  font: 300 17px/1.75 "Averia Serif Libre", Georgia, serif;
-}
-.wechat-dialog-close {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: #a9afaf;
-  font: 24px/1 "Patrick Hand", cursive;
-  cursor: pointer;
-}
-.wechat-dialog-close:hover { color: #fff; }
-.wechat-dialog-close:focus-visible { outline: 2px solid #94bac2; outline-offset: 2px; }

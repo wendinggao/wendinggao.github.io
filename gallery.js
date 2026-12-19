@@ -1,18 +1,33 @@
 const links = document.querySelectorAll(".photographs a");
 const viewer = document.querySelector(".viewer");
 const stage = viewer.querySelector(".stage");
-const picture = stage.querySelector("img");
-const counter = viewer.querySelector("output");
 let current = 0;
+let pending;
 
-function showPhoto(index) {
+async function showPhoto(index) {
   current = (index + links.length) % links.length;
-  const photo = links[current].querySelector("img");
-  picture.alt = photo.alt;
-  picture.sizes = "min(100vw, 150vh)";
-  picture.srcset = photo.srcset;
-  picture.src = links[current].href;
-  counter.textContent = [current + 1, links.length].map(n => String(n).padStart(2, "0")).join(" / ");
+  const link = links[current];
+  const photo = link.querySelector("img");
+  const next = new Image();
+  pending = next;
+  next.alt = photo.alt;
+  next.sizes = "min(100vw, 150vh)";
+  next.srcset = photo.srcset;
+  next.src = link.href;
+  try {
+    await next.decode();
+  } catch {
+    if (pending !== next) return;
+    next.removeAttribute("srcset");
+    next.src = photo.currentSrc || photo.src;
+    try {
+      await next.decode();
+    } catch {
+      if (pending === next && !stage.childElementCount) stage.append(next);
+      return;
+    }
+  }
+  if (pending === next && viewer.open) stage.replaceChildren(next);
 }
 
 if (typeof viewer.showModal === "function") {
@@ -21,11 +36,16 @@ if (typeof viewer.showModal === "function") {
     link.addEventListener("click", event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      showPhoto(index);
       viewer.showModal();
+      showPhoto(index);
     });
   });
 
+  viewer.addEventListener("close", () => {
+    if (viewer.open) return;
+    pending = null;
+    stage.replaceChildren();
+  });
   viewer.querySelector(".close").addEventListener("click", () => viewer.close());
   viewer.querySelector(".previous").addEventListener("click", () => showPhoto(current - 1));
   viewer.querySelector(".next").addEventListener("click", () => showPhoto(current + 1));

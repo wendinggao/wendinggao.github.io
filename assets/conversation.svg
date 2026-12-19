@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 185 155" fill="#ffdd99">
+  <title>Conversation</title>
+  <defs>
+    <path id="bubble" d="M11 0H65Q76 0 76 11V37Q76 48 65 48H27Q24 48 21 51L14 58V53Q14 48 10 48Q0 48 0 37V11Q0 0 11 0Z"/>
+    <path id="long" d="M9 10H61M9 16H52M9 22H68M9 28H62M9 34H58"/>
+  </defs>
+  <use href="#bubble" x="0" y="27"/>
+  <use href="#bubble" transform="translate(169 0) scale(-1 1)"/>
+  <use href="#bubble" x="21" y="97"/>
+  <use href="#bubble" transform="translate(185 71) scale(-1 1)"/>
+  <g stroke="#fff3f1" stroke-width="2" stroke-linecap="round" fill="none">
+    <path d="M9 37H58M9 43H65M9 49H53M9 55H58M102 10H160M102 16H145M102 22H154"/>
+    <use href="#long" x="21" y="97"/>
+    <use href="#long" x="109" y="71"/>
+  </g>
+</svg>

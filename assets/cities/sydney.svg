@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 180" fill="#ffdd99">
+  <title>Sydney — Opera House, interlocking shells</title>
+  <!-- Three fans of roofs separated by fine, unprinted seams. -->
+  <path d="M91 8Q149 23 174 78Q154 79 134 92Q124 58 91 8Z"/>
+  <path d="M51 43Q106 51 138 94Q126 103 119 114Q103 109 92 132Q84 85 51 43Z"/>
+  <path d="M11 85Q65 88 89 130Q73 105 47 133Q36 109 11 85Z"/>
+  <path d="M222 57Q197 58 174 74L177 79Q183 79 193 81Q179 97 169 117Q180 106 201 101Q205 78 222 57Z"/>
+  <path d="M187 83Q150 77 122 114Q141 110 157 133Q164 109 187 83Z"/>
+  <path d="M238 102Q188 97 162 132Q185 99 215 133Q222 117 238 102Z"/>
+  <path d="M49 135Q70 110 89 135ZM94 135Q114 96 153 135ZM164 135Q186 106 212 135Z"/>
+  <path d="M33 139H217l6 7H23zM16 149h215l8 6H7zM38 160h186v1.5H38zM130 166h71v1.5h-71zM60 166h48v1.5H60zM110 172h48v1.5h-48z"/>
+</svg>

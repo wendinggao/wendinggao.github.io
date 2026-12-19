@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 148">
+  <title>A mountain pass on a strip of 35 mm film</title>
+  <defs>
+    <path id="edge" d="M4 49 C74 83 116 -13 207 14"/>
+    <mask id="film">
+      <path fill="white" d="M4 49 C74 83 116 -13 207 14 V94 C116 67 74 163 4 129Z"/>
+      <path fill="black" d="M4 61 C74 95 116 -1 207 26 V82 C116 55 74 151 4 117Z"/>
+      <path fill="white" d="M4 102 18 93 26 95 41 86 47 89 55 86 76 98 89 86 98 83 106 71 115 67 130 45 136 50 142 49 148 58 153 59 163 71 179 54 185 56 199 42 204 48V103L4 141Z"/>
+      <path fill="black" d="M108 82 130 45 125 60 127 63 121 64 120 70ZM130 45 137 57 142 56 150 69 140 61 136 62ZM30 103 41 86 40 94 36 96ZM73 110Q77 105 94 98T108 90Q105 87 88 92Q118 83 109 93C105 98 88 102 85 108Z"/>
+      <path fill="white" d="M9 61h4v60H9zM80 53h4v61h-4zM168 20h4v60h-4z"/>
+      <g fill="none" stroke="black" stroke-width="4" stroke-dasharray="5 5" stroke-dashoffset="-2">
+        <use href="#edge" y="6"/>
+        <use href="#edge" y="74"/>
+      </g>
+      <use href="#edge" y="68" stroke="black" stroke-width="1.6" fill="none"/>
+    </mask>
+  </defs>
+  <path fill="#ffdd99" mask="url(#film)" d="M4 49 C74 83 116 -13 207 14 V94 C116 67 74 163 4 129Z"/>
+</svg>
