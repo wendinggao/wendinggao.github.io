@@ -1,0 +1,45 @@
+@font-face{font-family:AnnieUseYourTelescope;src:url(AnnieUseYourTelescope-Regular.ttf) format('truetype');font-weight:400;font-display:swap}
+figure {--pen:#242429;--blue:#0079bb;--orange:#ce5400}
+.diagram,.audit {color:var(--pen)}
+.diagram text,.audit {font:400 22px/1.2 AnnieUseYourTelescope,cursive}
+.diagram .head {font:400 26px AnnieUseYourTelescope,cursive}
+.diagram .answer {font:400 23px AnnieUseYourTelescope,cursive}
+.diagram .math,.diagram .point {font:400 21px AnnieUseYourTelescope,cursive}
+.diagram .small {font-size:21px}
+.diagram .bubble,.diagram .triangle,.diagram .square,.diagram .flow,.diagram .line,.diagram .next path,.diagram .scribble,.diagram .highlight {
+ fill:none;stroke:var(--pen);stroke-linejoin:round;stroke-linecap:round;stroke-width:2
+}
+.diagram .bubble {stroke-width:1.7}
+.diagram .scribble {stroke:var(--blue);stroke-width:1.5}
+.diagram .highlight {stroke:var(--orange);stroke-width:1.7}
+.diagram .blue {fill:var(--blue)}
+.diagram .remove,.construction svg:nth-child(3) .square + .math {fill:var(--orange)}
+.construction svg:nth-child(3) .square {stroke:var(--orange)}
+.audit {font-size:21px;margin-top:17px}
+.audit span:first-child {color:var(--orange)}
+.audit span:first-child:before {display:none}
+.solver svg:nth-child(2) text:not([class="head"]):not(.answer) {font-size:20px}
+@media(max-width:760px){.audit {font-size:23px}.diagram .next path {stroke-width:2.4}}
+.construction .angle {font-size:19px}
+.diagram text {letter-spacing:0;-webkit-text-stroke:.72px}
+.diagram .head {letter-spacing:0;-webkit-text-stroke:.95px}
+.solver .head {font-size:23px}
+.solver svg:nth-child(2) text.small {font-size:20px}
+@media(max-width:760px){
+.solver svg:last-child text {font-size:23px}
+.solver svg:last-child .small {font-size:22px}
+.solver svg:last-child .answer {font-size:23px}
+}
+
+/* Match the article text throughout figure and table captions. */
+article, figcaption, table, caption, .group th, .legend {
+  font: 400 22px/1.52 "Alegreya Sans", sans-serif;
+}
+table {font-variant-numeric:tabular-nums}
+@media (max-width:680px) {
+  article, figcaption, table, caption, .group th, .legend {font-size:20px}
+}
+
+.audit {-webkit-text-stroke:.65px}
+.diagram .angle {letter-spacing:-.3px}
+.diagram tspan[font-family] {-webkit-text-stroke:0}
